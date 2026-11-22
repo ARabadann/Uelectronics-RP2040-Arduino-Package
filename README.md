@@ -10,6 +10,20 @@ Version **3.0.0** introduces support for the **UNIT Pulsar RP2350A**, while main
 
 ---
 
+## What's New in 3.2.1
+
+- **USB network on Windows 11:** the USB network adapter (`lwIP_USB_NCM`)
+  works again after the September 2026 Windows update (KB5124008), which
+  made it fail with Code 10.
+- **UNIT_Pulsar library 1.4.0**, new examples:
+  - `08_Web/USBWebTuner`: chromatic tuner with its own web page, over USB.
+  - `08_Web/USBWebIMU`: live view of the BMI270 motion sensor in the browser.
+  - `06_MicroSD/USBCardReader`: the Pulsar as a USB microSD card reader.
+  - `09_IMU/IMU_Serial` and `09_IMU/BubbleLevel`: BMI270 readings and a
+    spirit level on the NeoPixels.
+
+---
+
 ## What's New in 3.2.0
 
 - **USB microphone (Pulsar RP2350A):** no more freeze when Windows opens its
@@ -31,7 +45,7 @@ This package is based on the **Arduino-Pico 6.0.0** core developed and maintaine
 
 UNIT Electronics extends the upstream project with board definitions, pin mappings, memory configurations, and hardware-specific support for UNIT Electronics RP2040 and RP2350 boards.
 
-**UNIT Electronics Package:** 3.2.0  
+**UNIT Electronics Package:** 3.2.1  
 **Arduino-Pico Base:** 6.0.0
 
 For complete information about the underlying Arduino core:
@@ -334,4 +348,4 @@ We also acknowledge the work of the **Raspberry Pi**, **Arduino**, and broader o
 
 **UNIT Electronics — RP2040 / RP2350 Arduino Board Support Package**
 
-**Package Version 3.2.0 — Based on Arduino-Pico 6.0.0**
+**Package Version 3.2.1 — Based on Arduino-Pico 6.0.0**
