@@ -1,8 +1,8 @@
 /*
     USB Audio Class 2.0 microphone for Arduino-Pico (RP2350)
 
-    Copyright (c) 2026 UNIT Electronics
-    Author: Adrián Rabadán Ortiz
+    Copyright (c) 2026 Adrián Rabadán Ortiz
+    Developed for the UNIT Pulsar RP2350A
 
     This library is free software; you can redistribute it and/or
     modify it under the terms of the GNU Lesser General Public
@@ -22,7 +22,7 @@
 #if !defined(USE_TINYUSB) && !defined(NO_USB)
 
 // ============================================================
-// UNIT Electronics USB Audio Class
+// USB Audio Class
 // ============================================================
 
 class USBAudioClass {
