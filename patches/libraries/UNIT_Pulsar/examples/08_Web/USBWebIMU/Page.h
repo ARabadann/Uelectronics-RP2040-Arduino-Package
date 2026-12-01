@@ -11,8 +11,8 @@
 #pragma once
 
 // The page served at http://192.168.7.1/. It asks the Pulsar for /imu
-// about 20 times per second, tilts a drawing of the board to match,
-// and shows the six readings as bars.
+// about 20 times per second, tilts and turns a drawing of the board to
+// match, and shows the six readings as bars.
 
 const char PAGE[] = R"rawliteral(<!doctype html>
 <html lang="en">
@@ -61,6 +61,9 @@ const char PAGE[] = R"rawliteral(<!doctype html>
   .bar div { position:absolute; top:0; bottom:0; left:50%; width:0; background:var(--accent);
              border-radius:4px; }
   h2 { font-size:14px; color:var(--muted); font-weight:600; margin:0 0 10px; }
+  button { font:inherit; padding:6px 18px; border-radius:8px; border:1px solid var(--track);
+           background:var(--card); color:var(--ink); cursor:pointer; }
+  button:hover { border-color:var(--accent); }
   .status { font-size:14px; color:var(--muted); }
   .dot { display:inline-block; width:9px; height:9px; border-radius:50%;
          background:var(--bad); margin-right:6px; vertical-align:middle; }
@@ -82,6 +85,10 @@ const char PAGE[] = R"rawliteral(<!doctype html>
     <div class="angles">
       <div><b id="roll">--</b><span>roll</span></div>
       <div><b id="pitch">--</b><span>pitch</span></div>
+      <div><b id="yaw">--</b><span>yaw</span></div>
+    </div>
+    <div style="text-align:center;margin-top:12px">
+      <button id="center" title="Set the current direction as yaw 0">Center</button>
     </div>
   </div>
   <div class="card">
@@ -116,9 +123,10 @@ async function tick() {
   try {
     const r = await fetch('/imu', { cache: 'no-store' });
     const j = await r.json();
-    $('board').style.transform = 'rotateX(' + (-j.pitch) + 'deg) rotateY(' + j.roll + 'deg)';
+    $('board').style.transform = 'rotateX(' + (-j.pitch) + 'deg) rotateY(' + j.roll + 'deg) rotateZ(' + (-j.yaw) + 'deg)';
     $('roll').textContent = j.roll.toFixed(0) + '°';
     $('pitch').textContent = j.pitch.toFixed(0) + '°';
+    $('yaw').textContent = j.yaw.toFixed(0) + '°';
     ['ax', 'ay', 'az'].forEach(k => bar(k, j[k], 1.5, 2));
     ['gx', 'gy', 'gz'].forEach(k => bar(k, j[k], 250, 0));
     $('dot').className = 'dot on';
@@ -129,6 +137,7 @@ async function tick() {
   }
   setTimeout(tick, 50);
 }
+$('center').onclick = () => fetch('/center', { method: 'POST' });
 tick();
 </script>
 </body>

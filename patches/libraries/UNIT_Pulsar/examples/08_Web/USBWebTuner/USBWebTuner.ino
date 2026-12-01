@@ -12,7 +12,8 @@
   USB network driver built in (USB NCM).
 
     1. Upload the sketch and wait a few seconds.
-    2. Open http://192.168.7.1 in the browser.
+    2. Open http://192.168.7.1 in the browser. Type the http:// part:
+       some browsers try https:// first, which the Pulsar doesn't serve.
 
   The Pulsar gives the computer an address (192.168.7.16) through its
   own small DHCP server. It offers no gateway or DNS, so the computer
