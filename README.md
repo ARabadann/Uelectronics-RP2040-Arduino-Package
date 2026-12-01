@@ -12,6 +12,10 @@ Version **3.0.0** introduces support for the **UNIT Pulsar RP2350A**, while main
 
 ## What's New in 3.2.1
 
+- **Pulsar RP2350A Sense USB ID:** the board now uses its own USB product ID,
+  `2E8A:1189`, assigned by Raspberry Pi, and shows up as
+  "Pulsar RP2350A Sense". The Arduino IDE recognizes the board when you plug it
+  in. The same entry is in the official Arduino-Pico core.
 - **USB network on Windows 11:** the USB network adapter (`lwIP_USB_NCM`)
   works again after the September 2026 Windows update (KB5124008), which
   made it fail with Code 10.

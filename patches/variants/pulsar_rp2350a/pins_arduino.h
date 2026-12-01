@@ -238,7 +238,7 @@
 //
 // The FPC-22 connector exposes:
 //   - GPIO24 / GPIO25 : SDA / SCL
-//   - GPIO26 / GPIO27 : A0 / A1
+//   - GPIO28 / GPIO29 : A0 / A1
 //   - GPIO12..GPIO19  : D7..D0
 //
 // GPIO12 through GPIO19 form the RP2350 HSTX-capable group

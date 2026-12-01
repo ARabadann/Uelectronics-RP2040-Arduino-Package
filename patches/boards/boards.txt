@@ -1772,19 +1772,27 @@ DualONE_RP2040.menu.ipstack.ipv4ipv6.build.lwipdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1
 
 
 # -----------------------------------
-# UNIT Pulsar RP2350A
+# UNIT Pulsar RP2350A Sense
 # -----------------------------------
-pulsar_rp2350a.name=UNIT Pulsar RP2350A
+pulsar_rp2350a.name=UNIT Pulsar RP2350A Sense
 pulsar_rp2350a.vid.0=0x2e8a
-pulsar_rp2350a.pid.0=0xf00f
+pulsar_rp2350a.pid.0=0x1189
 pulsar_rp2350a.vid.1=0x2e8a
-pulsar_rp2350a.pid.1=0xf10f
+pulsar_rp2350a.pid.1=0x5189
+pulsar_rp2350a.vid.2=0x2e8a
+pulsar_rp2350a.pid.2=0x9189
+pulsar_rp2350a.vid.3=0x2e8a
+pulsar_rp2350a.pid.3=0xd189
 pulsar_rp2350a.upload_port.0.vid=0x2e8a
-pulsar_rp2350a.upload_port.0.pid=0xf00f
+pulsar_rp2350a.upload_port.0.pid=0x1189
 pulsar_rp2350a.upload_port.1.vid=0x2e8a
-pulsar_rp2350a.upload_port.1.pid=0xf10f
+pulsar_rp2350a.upload_port.1.pid=0x5189
+pulsar_rp2350a.upload_port.2.vid=0x2e8a
+pulsar_rp2350a.upload_port.2.pid=0x9189
+pulsar_rp2350a.upload_port.3.vid=0x2e8a
+pulsar_rp2350a.upload_port.3.pid=0xd189
 pulsar_rp2350a.build.usbvid=-DUSBD_VID=0x2e8a
-pulsar_rp2350a.build.usbpid=-DUSBD_PID=0xf00f
+pulsar_rp2350a.build.usbpid=-DUSBD_PID=0x1189
 pulsar_rp2350a.build.usbpwr=-DUSBD_MAX_POWER_MA=250
 pulsar_rp2350a.build.board=UNIT_PULSAR_RP2350A
 pulsar_rp2350a.build.variant=pulsar_rp2350a
@@ -1800,7 +1808,7 @@ pulsar_rp2350a.build.core=rp2040
 pulsar_rp2350a.build.ldscript=memmap_default.ld
 pulsar_rp2350a.build.boot2=none
 pulsar_rp2350a.build.usb_manufacturer="UNIT Electronics"
-pulsar_rp2350a.build.usb_product="Pulsar RP2350A"
+pulsar_rp2350a.build.usb_product="Pulsar RP2350A Sense"
 pulsar_rp2350a.build.psram_length=0x800000
 pulsar_rp2350a.menu.flash.16777216_0=16MB (no FS)
 pulsar_rp2350a.menu.flash.16777216_0.upload.maximum_size=16769024
